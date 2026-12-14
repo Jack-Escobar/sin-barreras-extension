@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sin Barreras – Guía de trámites</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="sp-header">
+      <h1>Sin Barreras · Guía IA</h1>
+      <p class="sp-sub">Orientación paso a paso en portales de trámites públicos</p>
+    </header>
+
+    <main class="sp-main">
+      <section class="sp-privacy" aria-label="Aviso de privacidad">
+        <strong>Privacidad:</strong> la guía solo inspecciona títulos, botones y etiquetas cuando tú lo pides.
+        Nunca lee ni envía los datos que escribes en formularios.
+      </section>
+
+      <section class="sp-actions" aria-label="Inspección de la página">
+        <div class="sp-btn-row">
+          <button type="button" id="btn-inspect" class="btn-secondary">Leer estructura de la página</button>
+          <button type="button" id="btn-clear-hl" class="btn-secondary">Quitar resaltado</button>
+        </div>
+        <p id="page-summary" class="sp-summary" role="status" aria-live="polite">
+          Aún no se ha inspeccionado la pestaña actual.
+        </p>
+      </section>
+
+      <section class="sp-chat" aria-label="Conversación con el asistente">
+        <div id="messages" class="sp-messages" role="log" aria-live="polite" aria-relevant="additions">
+          <article class="msg msg-assistant">
+            <p>
+              Hola. Abre un portal de trámites (por ejemplo <code>gob.pe</code>) y pregúntame qué paso seguir.
+              Si presionas «Leer estructura de la página», usaré los títulos y botones visibles como contexto.
+            </p>
+          </article>
+        </div>
+
+        <form id="ask-form" class="sp-form">
+          <label for="question">¿En qué te ayudo en esta página?</label>
+          <textarea
+            id="question"
+            rows="3"
+            placeholder="Ej.: ¿Dónde hago clic para consultar mi cita o iniciar el trámite?"
+            required
+          ></textarea>
+          <button type="submit" id="btn-send" class="btn-primary">Consultar guía IA</button>
+        </form>
+      </section>
+
+      <details class="sp-config">
+        <summary>Configuración del servidor (desarrollo)</summary>
+        <div class="sp-config-body">
+          <label for="api-url">Endpoint del backend proxy (NoLimits)</label>
+          <input id="api-url" type="url" placeholder="http://localhost:5173/api/asistente" />
+          <button type="button" id="btn-save-config" class="btn-secondary">Guardar URL</button>
+          <p id="config-status" class="sp-summary" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

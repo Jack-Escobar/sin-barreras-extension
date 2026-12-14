@@ -3,8 +3,8 @@ import type { Language } from './types';
 type Dict = Record<string, string>;
 
 const es: Dict = {
-  title: 'OcuAdapt',
-  subtitle: 'Adaptación visual en tu navegador',
+  title: 'Sin Barreras',
+  subtitle: 'Accesibilidad visual y guía de trámites',
   enabled: 'Activar adaptaciones en esta página',
   presets: 'Perfil rápido',
   preset_normal: 'Visión normal',
@@ -68,15 +68,16 @@ const es: Dict = {
   ct_refer: 'Consulte a un profesional de la salud visual para una evaluación formal.',
   ct_apply: 'Aplicar perfil sugerido',
   ct_apply_as: 'Corrección a aplicar',
-  ct_applied: 'Perfil aplicado. Puede cambiarlo en el panel de OcuAdapt.',
+  ct_applied: 'Perfil aplicado. Puede cambiarlo en el panel de Sin Barreras.',
   ct_retry: 'Repetir test',
   ct_score: 'Láminas de tamizaje acertadas: {ok} de {total}.',
   w_label: 'Ajustes de accesibilidad visual',
+  openAssistant: 'Abrir Guía IA (Panel lateral)',
 };
 
 const en: Dict = {
-  title: 'OcuAdapt',
-  subtitle: 'Visual adaptation in your browser',
+  title: 'Sin Barreras',
+  subtitle: 'Visual accessibility & public service guide',
   enabled: 'Enable adaptations on this page',
   presets: 'Quick profile',
   preset_normal: 'Typical vision',
@@ -140,10 +141,11 @@ const en: Dict = {
   ct_refer: 'Consult an eye-care professional for a formal assessment.',
   ct_apply: 'Apply suggested profile',
   ct_apply_as: 'Correction to apply',
-  ct_applied: 'Profile applied. You can change it in the OcuAdapt panel.',
+  ct_applied: 'Profile applied. You can change it in the Sin Barreras panel.',
   ct_retry: 'Repeat test',
   ct_score: 'Screening plates correct: {ok} of {total}.',
   w_label: 'Visual accessibility settings',
+  openAssistant: 'Open AI Guide (Side Panel)',
 };
 
 const DICTS: Record<Language, Dict> = { es, en };

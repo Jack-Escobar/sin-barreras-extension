@@ -33,7 +33,7 @@ async function applyToActiveTab(p: VisualProfile): Promise<void> {
     if (tab.url.startsWith('chrome://') || tab.url.startsWith('chrome-extension://')) return;
 
     try {
-      await chrome.tabs.sendMessage(tab.id, { type: 'ocuadapt:apply', profile: p });
+      await chrome.tabs.sendMessage(tab.id, { type: 'sinbarreras:apply', profile: p });
       return;
     } catch {
       // Content script no responde (pestaña abierta antes de recargar la extensión)
@@ -46,19 +46,19 @@ async function applyToActiveTab(p: VisualProfile): Promise<void> {
           files: ['content.js'],
         });
         setTimeout(() => {
-          if (tab.id) chrome.tabs.sendMessage(tab.id, { type: 'ocuadapt:apply', profile: p }).catch(() => {});
+          if (tab.id) chrome.tabs.sendMessage(tab.id, { type: 'sinbarreras:apply', profile: p }).catch(() => {});
         }, 120);
       } catch {
         if (tab.url.startsWith('file://')) {
           const status = document.getElementById('status');
           if (status) {
-            status.textContent = 'Aviso: En páginas locales (file://), debes activar "Permitir acceso a URL de archivo" en chrome://extensions → Detalles de OcuAdapt.';
+            status.textContent = 'Aviso: En páginas locales (file://), debes activar "Permitir acceso a URL de archivo" en chrome://extensions → Detalles de Sin Barreras.';
           }
         }
       }
     }
   } catch (err) {
-    console.warn('OcuAdapt: error al comunicar con la pestaña', err);
+    console.warn('Sin Barreras: error al comunicar con la pestaña', err);
   }
 }
 
@@ -168,7 +168,7 @@ async function runAudit(): Promise<void> {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id) throw new Error('no tab');
-    const r = await chrome.tabs.sendMessage(tab.id, { type: 'ocuadapt:audit' });
+    const r = await chrome.tabs.sendMessage(tab.id, { type: 'sinbarreras:audit' });
     auditText = t(lang, 'audit_result', r);
   } catch {
     auditText = t(lang, 'audit_error');
@@ -183,6 +183,15 @@ function render(focusId?: string): void {
   app.replaceChildren();
 
   app.append(el('h1', {}, [t(lang, 'title')]), el('p', { class: 'sub' }, [t(lang, 'subtitle')]));
+
+  const sidePanelBtn = el('button', { id: 'open-sidepanel', type: 'button', class: 'primary assistant-btn' }, [
+    t(lang, 'openAssistant'),
+  ]);
+  sidePanelBtn.addEventListener('click', () => {
+    void openSidePanel();
+  });
+  app.append(sidePanelBtn);
+
   app.append(checkbox('enabled', t(lang, 'enabled'), profile.enabled, (v) => void update({ enabled: v })));
 
   // Perfil rápido
@@ -265,11 +274,29 @@ function render(focusId?: string): void {
   if (focusId) document.getElementById(focusId)?.focus();
 }
 
-void Promise.all([loadProfile(), currentHostname()]).then(([p, host]) => {
+async function openSidePanel(): Promise<void> {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.windowId !== undefined && chrome.sidePanel?.open) {
+      await chrome.sidePanel.open({ windowId: tab.windowId });
+      window.close();
+      return;
+    }
+    const status = document.getElementById('status');
+    if (status) status.textContent = 'El panel lateral no está disponible en este navegador.';
+  } catch (err) {
+    console.warn('Sin Barreras: no se pudo abrir el panel lateral', err);
+  }
+}
+
+async function initPopup(): Promise<void> {
+  const [p, host] = await Promise.all([loadProfile(), currentHostname()]);
   profile = p;
   currentHost = host;
   render();
-});
+}
+
+void initPopup();
 
 async function currentHostname(): Promise<string> {
   try {
